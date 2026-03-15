@@ -28,5 +28,4 @@ target_include_directories(boost_type_traits ${__scope} include)
 target_link_libraries(boost_type_traits
   ${__scope}
     Boost::config
-    Boost::static_assert
 )
