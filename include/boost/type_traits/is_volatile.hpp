@@ -21,19 +21,26 @@
 #ifndef BOOST_TT_IS_VOLATILE_HPP_INCLUDED
 #define BOOST_TT_IS_VOLATILE_HPP_INCLUDED
 
-#include <cstddef> // size_t
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
+#include <boost/config/std/cstddef.hpp> // size_t
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
 #if defined( BOOST_CODEGEARC )
 
-   template <class T>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T>
    struct is_volatile : public integral_constant<bool, __is_volatile(T)> {};
 
 #else
 
-   template <class T>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T>
    struct is_volatile : public false_type {};
    template <class T> struct is_volatile<T volatile> : public true_type{};
    template <class T, std::size_t N> struct is_volatile<T volatile[N]> : public true_type{};
@@ -42,5 +49,7 @@ namespace boost {
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_VOLATILE_HPP_INCLUDED

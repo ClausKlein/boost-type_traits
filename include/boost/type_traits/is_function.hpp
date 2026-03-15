@@ -11,6 +11,12 @@
 #ifndef BOOST_TT_IS_FUNCTION_HPP_INCLUDED
 #define BOOST_TT_IS_FUNCTION_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/detail/config.hpp>
 #include <boost/config/workaround.hpp>
 
@@ -23,5 +29,7 @@
 #include <boost/type_traits/detail/is_function_cxx_03.hpp>
 
 #endif
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_FUNCTION_HPP_INCLUDED

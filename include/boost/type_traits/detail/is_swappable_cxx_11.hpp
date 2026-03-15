@@ -13,9 +13,9 @@
 #include <boost/type_traits/declval.hpp>
 #include <boost/type_traits/integral_constant.hpp>
 #if __cplusplus >= 201103L || defined(BOOST_DINKUMWARE_STDLIB)
-#include <utility> // for std::swap (C++11)
+#include <boost/config/std/utility.hpp> // for std::swap (C++11)
 #else
-#include <algorithm> // for std::swap (C++98)
+#include <boost/config/std/algorithm.hpp> // for std::swap (C++98)
 #endif
 
 // Intentionally not within boost namespace to avoid implicitly pulling in boost::swap overloads other than through ADL

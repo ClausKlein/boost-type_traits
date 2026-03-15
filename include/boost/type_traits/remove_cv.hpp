@@ -11,14 +11,21 @@
 #ifndef BOOST_TT_REMOVE_CV_HPP_INCLUDED
 #define BOOST_TT_REMOVE_CV_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
 #include <boost/detail/workaround.hpp>
-#include <cstddef> // size_t
+#include <boost/config/std/cstddef.hpp> // size_t
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
    //  convert a type T to a non-cv-qualified type - remove_cv<T>
-template <class T> struct remove_cv{ typedef T type; };
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct remove_cv{ typedef T type; };
 template <class T> struct remove_cv<T const>{ typedef T type;  };
 template <class T> struct remove_cv<T volatile>{ typedef T type; };
 template <class T> struct remove_cv<T const volatile>{ typedef T type; };
@@ -36,10 +43,12 @@ template <class T> struct remove_cv<T volatile[]>{ typedef T type[]; };
 
 #if !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
 
-   template <class T> using remove_cv_t = typename remove_cv<T>::type;
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> using remove_cv_t = typename remove_cv<T>::type;
 
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_REMOVE_CV_HPP_INCLUDED

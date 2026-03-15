@@ -9,8 +9,15 @@
 #ifndef BOOST_TT_ADD_REFERENCE_HPP_INCLUDED
 #define BOOST_TT_ADD_REFERENCE_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/detail/workaround.hpp>
 #include <boost/config.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
@@ -37,7 +44,7 @@ struct add_reference_impl<T&&>
 
 } // namespace detail
 
-template <class T> struct add_reference
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct add_reference
 {
    typedef typename boost::detail::add_reference_impl<T>::type type;
 };
@@ -56,11 +63,13 @@ template <> struct add_reference<volatile void> { typedef volatile void type; };
 
 #if !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
 
-template <class T> using add_reference_t = typename add_reference<T>::type;
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> using add_reference_t = typename add_reference<T>::type;
 
 #endif
 
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_ADD_REFERENCE_HPP_INCLUDED

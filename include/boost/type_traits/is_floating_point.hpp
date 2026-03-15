@@ -8,16 +8,23 @@
 #ifndef BOOST_TYPE_TRAITS_IS_FLOATING_HPP_INCLUDED
 #define BOOST_TYPE_TRAITS_IS_FLOATING_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #ifndef BOOST_NO_CXX23_HDR_STDFLOAT
-#include <stdfloat>
+#include <boost/config/std/stdfloat.hpp>
 #endif
 
 namespace boost {
 
 //* is a type T a floating-point type described in the standard (3.9.1p8)
-   template <class T> struct is_floating_point : public false_type{};
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_floating_point : public false_type{};
    template <class T> struct is_floating_point<const T> : public is_floating_point<T>{};
    template <class T> struct is_floating_point<volatile const T> : public is_floating_point<T>{};
    template <class T> struct is_floating_point<volatile T> : public is_floating_point<T>{};
@@ -48,5 +55,7 @@ namespace boost {
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TYPE_TRAITS_IS_FLOAT_HPP_INCLUDED

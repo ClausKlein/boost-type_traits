@@ -1,6 +1,12 @@
 #ifndef BOOST_TYPE_TRAITS_COPY_CV_HPP_INCLUDED
 #define BOOST_TYPE_TRAITS_COPY_CV_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 //
 //  Copyright 2015 Peter Dimov
 //
@@ -14,11 +20,12 @@
 #include <boost/type_traits/add_const.hpp>
 #include <boost/type_traits/add_volatile.hpp>
 #include <boost/type_traits/conditional.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost
 {
 
-template<class T, class U> struct copy_cv
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T, class U> struct copy_cv
 {
 private:
 
@@ -31,10 +38,12 @@ public:
 
 #if !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
 
-   template <class T, class U> using copy_cv_t = typename copy_cv<T, U>::type;
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T, class U> using copy_cv_t = typename copy_cv<T, U>::type;
 
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // #ifndef BOOST_TYPE_TRAITS_COPY_CV_HPP_INCLUDED

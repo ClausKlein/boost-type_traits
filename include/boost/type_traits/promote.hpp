@@ -6,21 +6,30 @@
 #ifndef FILE_boost_type_traits_promote_hpp_INCLUDED
 #define FILE_boost_type_traits_promote_hpp_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
 #include <boost/type_traits/integral_promotion.hpp>
 #include <boost/type_traits/floating_point_promotion.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
-template<class T> struct promote : public integral_promotion<typename floating_point_promotion<T>::type>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T> struct promote : public integral_promotion<typename floating_point_promotion<T>::type>{};
 
 #if !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
 
-   template <class T> using promote_t = typename promote<T>::type;
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> using promote_t = typename promote<T>::type;
 
 #endif
 
 }
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // #ifndef FILE_boost_type_traits_promote_hpp_INCLUDED
 

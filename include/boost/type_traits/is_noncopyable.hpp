@@ -1,6 +1,12 @@
 #ifndef BOOST_TYPE_TRAITS_IS_NONCOPYABLE_HPP_INCLUDED
 #define BOOST_TYPE_TRAITS_IS_NONCOPYABLE_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 //
 //  Copyright 2018 Peter Dimov
 //
@@ -12,6 +18,7 @@
 //
 
 #include <boost/type_traits/is_base_and_derived.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost
 {
@@ -30,10 +37,12 @@ namespace noncopyable_
 
 #endif // #ifndef BOOST_NONCOPYABLE_BASE_TOKEN_DEFINED
 
-template<class T> struct is_noncopyable: is_base_and_derived<noncopyable_::base_token, T>
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T> struct is_noncopyable: is_base_and_derived<noncopyable_::base_token, T>
 {
 };
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // #ifndef BOOST_TYPE_TRAITS_IS_NONCOPYABLE_HPP_INCLUDED

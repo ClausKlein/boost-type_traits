@@ -9,9 +9,16 @@
 #ifndef BOOST_TT_IS_BASE_OF_TR1_HPP_INCLUDED
 #define BOOST_TT_IS_BASE_OF_TR1_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/is_base_and_derived.hpp>
 #include <boost/type_traits/is_same.hpp>
 #include <boost/type_traits/is_class.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost { namespace tr1{
 
@@ -25,7 +32,7 @@ namespace boost { namespace tr1{
       };
    }
 
-   template <class Base, class Derived> struct is_base_of
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class Base, class Derived> struct is_base_of
       : public integral_constant<bool, (::boost::tr1::detail::is_base_of_imp<Base, Derived>::value)>{};
 
    template <class Base, class Derived> struct is_base_of<Base, Derived&> : public false_type{};
@@ -33,5 +40,7 @@ namespace boost { namespace tr1{
    template <class Base, class Derived> struct is_base_of<Base&, Derived> : public false_type{};
 
 } } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_BASE_OF_TR1_HPP_INCLUDED

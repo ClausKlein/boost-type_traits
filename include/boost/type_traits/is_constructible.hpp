@@ -9,6 +9,12 @@
 #ifndef BOOST_TT_IS_CONSTRUCTIBLE_HPP_INCLUDED
 #define BOOST_TT_IS_CONSTRUCTIBLE_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/integral_constant.hpp>
 #include <boost/detail/workaround.hpp>
 
@@ -20,6 +26,7 @@
 #include <boost/type_traits/declval.hpp>
 #include <boost/type_traits/is_complete.hpp>
 #include <boost/static_assert.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #define BOOST_TT_IS_CONSTRUCTIBLE_CONFORMING 1
 
@@ -47,7 +54,7 @@ namespace boost{
 
    }
 
-   template <class T, class ...Args> struct is_constructible : public integral_constant<bool, sizeof(detail::is_constructible_imp::test<T, Args...>(0)) == sizeof(boost::type_traits::yes_type)>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T, class ...Args> struct is_constructible : public integral_constant<bool, sizeof(detail::is_constructible_imp::test<T, Args...>(0)) == sizeof(boost::type_traits::yes_type)>
    {
       BOOST_STATIC_ASSERT_MSG(::boost::is_complete<T>::value, "The target type must be complete in order to test for constructibility");
    };
@@ -69,11 +76,12 @@ namespace boost{
 
 #include <boost/type_traits/is_convertible.hpp>
 #include <boost/type_traits/is_default_constructible.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost{
 
    // We don't know how to implement this:
-   template <class T, class U = void> struct is_constructible : public is_convertible<U, T>{};
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T, class U = void> struct is_constructible : public is_convertible<U, T>{};
    template <class T> struct is_constructible<T, void> : public is_default_constructible<T>{};
    template <> struct is_constructible<void, void> : public false_type{};
    template <> struct is_constructible<void const, void> : public false_type{};
@@ -86,5 +94,7 @@ namespace boost{
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_CONSTRUCTIBLE_HPP_INCLUDED

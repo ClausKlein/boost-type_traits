@@ -15,11 +15,18 @@ or copy at http://www.boost.org/LICENSE_1_0.txt)
 #ifndef BOOST_TT_ENABLE_IF_HPP_INCLUDED
 #define BOOST_TT_ENABLE_IF_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
-template<bool B, class T = void>
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<bool B, class T = void>
 struct enable_if_ {
     typedef T type;
 };
@@ -28,10 +35,12 @@ template<class T>
 struct enable_if_<false, T> { };
 
 #if !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
-template<bool B, class T = void>
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<bool B, class T = void>
 using enable_if_t = typename enable_if_<B, T>::type;
 #endif
 
 } /* boost */
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif

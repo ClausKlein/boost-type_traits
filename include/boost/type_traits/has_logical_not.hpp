@@ -9,6 +9,12 @@
 #ifndef BOOST_TT_HAS_LOGICAL_NOT_HPP_INCLUDED
 #define BOOST_TT_HAS_LOGICAL_NOT_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #if defined(__GNUC__) && (__GNUC__*10000 + __GNUC_MINOR__*100 + __GNUC_PATCHLEVEL__ > 40800)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-value"
@@ -29,4 +35,5 @@
 #pragma GCC diagnostic pop
 #endif
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif

@@ -1,6 +1,12 @@
 #ifndef BOOST_TYPE_TRAITS_COMMON_TYPE_HPP_INCLUDED
 #define BOOST_TYPE_TRAITS_COMMON_TYPE_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 //
 //  Copyright 2015 Peter Dimov
 //
@@ -17,6 +23,7 @@
 #include <boost/type_traits/is_void.hpp>
 #include <boost/type_traits/is_array.hpp>
 #include <boost/static_assert.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #if defined(BOOST_NO_CXX11_DECLTYPE)
 #include <boost/type_traits/detail/common_type_impl.hpp>
@@ -33,13 +40,13 @@ namespace boost
 
 #if !defined(BOOST_NO_CXX11_VARIADIC_TEMPLATES)
 
-template<class... T> struct common_type
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class... T> struct common_type
 {
 };
 
 #if !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
 
-template<class... T> using common_type_t = typename common_type<T...>::type;
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class... T> using common_type_t = typename common_type<T...>::type;
 
 namespace type_traits_detail
 {
@@ -148,5 +155,7 @@ template<class T1, class T2> struct common_type<T1, T2>: type_traits_detail::com
 };
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // #ifndef BOOST_TYPE_TRAITS_COMMON_TYPE_HPP_INCLUDED

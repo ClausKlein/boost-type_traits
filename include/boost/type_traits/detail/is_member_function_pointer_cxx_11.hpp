@@ -12,6 +12,7 @@
 #define BOOST_TT_IS_MEMBER_FUNCTION_POINTER_CXX_11_HPP_INCLUDED
 
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
@@ -22,7 +23,7 @@ namespace boost {
 #endif
 
 
-   template <class T>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T>
    struct is_member_function_pointer : public false_type {};
    template <class T>
    struct is_member_function_pointer<T const> : public is_member_function_pointer<T> {};

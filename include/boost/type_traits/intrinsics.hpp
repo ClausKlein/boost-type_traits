@@ -5,6 +5,11 @@
 //
 //  See http://www.boost.org/libs/type_traits for most recent version including documentation.
 
+// Make the header safe to include from libraries supporting modules
+#if defined(BOOST_IN_MODULE_PURVIEW) && !defined(BOOST_TT_INTRINSICS_HPP_INCLUDED)
+#  error "Please #include <boost/type_traits/intrinsics.hpp> in your module global fragment"
+#endif
+
 #ifndef BOOST_TT_INTRINSICS_HPP_INCLUDED
 #define BOOST_TT_INTRINSICS_HPP_INCLUDED
 

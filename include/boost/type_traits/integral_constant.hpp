@@ -6,8 +6,15 @@
 #ifndef BOOST_TYPE_TRAITS_INTEGRAL_CONSTANT_HPP
 #define BOOST_TYPE_TRAITS_INTEGRAL_CONSTANT_HPP
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
 #include <boost/detail/workaround.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #if (BOOST_WORKAROUND(BOOST_MSVC, BOOST_TESTED_AT(1400)) \
    || BOOST_WORKAROUND(BOOST_BORLANDC, BOOST_TESTED_AT(0x610)) \
@@ -16,7 +23,7 @@
    || BOOST_WORKAROUND(BOOST_INTEL_CXX_VERSION, BOOST_TESTED_AT(810)) )\
    || defined(BOOST_MPL_CFG_NO_ADL_BARRIER_NAMESPACE)
 
-
+extern "C++" {
 namespace boost{
    namespace mpl
    {
@@ -44,12 +51,13 @@ namespace boost
       using ::mpl_::integral_c_tag;
    }
 }
+}
 
 #endif
 
 namespace boost{
 
-   template <class T, T val>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T, T val>
    struct integral_constant
    {
       typedef mpl::integral_c_tag tag;
@@ -89,9 +97,11 @@ namespace boost{
    template <bool val>
    bool const integral_constant<bool, val>::value;
 
-   typedef integral_constant<bool, true> true_type;
-   typedef integral_constant<bool, false> false_type;
+   BOOST_TYPE_TRAITS_MODULE_EXPORT typedef integral_constant<bool, true> true_type;
+   BOOST_TYPE_TRAITS_MODULE_EXPORT typedef integral_constant<bool, false> false_type;
 
 }
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif

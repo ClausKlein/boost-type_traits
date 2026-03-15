@@ -9,11 +9,18 @@
 #ifndef BOOST_TT_ALIGNMENT_OF_HPP_INCLUDED
 #define BOOST_TT_ALIGNMENT_OF_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
-#include <cstddef>
+#include <boost/config/std/cstddef.hpp>
 
 #include <boost/type_traits/intrinsics.hpp>
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #ifdef BOOST_MSVC
 #   pragma warning(push)
@@ -25,7 +32,7 @@
 
 namespace boost {
 
-template <typename T> struct alignment_of;
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <typename T> struct alignment_of;
 
 // get the alignment of some arbitrary type:
 namespace detail {
@@ -85,7 +92,7 @@ struct alignment_of_impl
 
 } // namespace detail
 
-template <class T> struct alignment_of : public integral_constant<std::size_t, ::boost::detail::alignment_of_impl<T>::value>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct alignment_of : public integral_constant<std::size_t, ::boost::detail::alignment_of_impl<T>::value>{};
 
 // references have to be treated specially, assume
 // that a reference is just a special pointer:
@@ -114,6 +121,8 @@ template<> struct alignment_of<void volatile> : integral_constant<std::size_t, 0
 #ifdef BOOST_MSVC
 #   pragma warning(pop)
 #endif
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_ALIGNMENT_OF_HPP_INCLUDED
 

@@ -21,12 +21,19 @@
 #ifndef BOOST_TT_IS_SAME_HPP_INCLUDED
 #define BOOST_TT_IS_SAME_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
 
-   template <class T, class U> struct is_same : public false_type {};
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T, class U> struct is_same : public false_type {};
    template <class T> struct is_same<T,T> : public true_type {};
 #if BOOST_WORKAROUND(BOOST_BORLANDC, < 0x600)
 // without this, Borland's compiler gives the wrong answer for
@@ -36,6 +43,8 @@ namespace boost {
 
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif  // BOOST_TT_IS_SAME_HPP_INCLUDED
 

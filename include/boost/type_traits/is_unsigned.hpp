@@ -10,11 +10,18 @@
 #ifndef BOOST_TT_IS_UNSIGNED_HPP_INCLUDED
 #define BOOST_TT_IS_UNSIGNED_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/is_integral.hpp>
 #include <boost/type_traits/is_enum.hpp>
 #include <boost/type_traits/remove_cv.hpp>
 
-#include <climits>
+#include <boost/config/std/climits.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
@@ -76,16 +83,16 @@ struct is_unsigned
 
 } // namespace detail
 
-template <class T> struct is_unsigned : public integral_constant<bool, boost::detail::is_unsigned<T>::value> {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_unsigned : public integral_constant<bool, boost::detail::is_unsigned<T>::value> {};
 
 #else
 
-template <class T> struct is_unsigned : public false_type{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_unsigned : public false_type{};
 
 #endif
 
 #else // defined( BOOST_CODEGEARC )
-template <class T> struct is_unsigned : public integral_constant<bool, __is_unsigned(T)> {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_unsigned : public integral_constant<bool, __is_unsigned(T)> {};
 #endif
 
 template <> struct is_unsigned<unsigned char> : public true_type{};
@@ -159,5 +166,7 @@ template <> struct is_unsigned<const volatile wchar_t> : public false_type{};
 #endif
 #endif
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_MEMBER_FUNCTION_POINTER_HPP_INCLUDED

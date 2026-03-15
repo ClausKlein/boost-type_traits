@@ -1,6 +1,12 @@
 #ifndef BOOST_TYPE_TRAITS_IS_NOTHROW_SWAPPABLE_HPP_INCLUDED
 #define BOOST_TYPE_TRAITS_IS_NOTHROW_SWAPPABLE_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 //  Copyright 2017 Peter Dimov
 //
 //  Distributed under the Boost Software License, Version 1.0.
@@ -8,6 +14,7 @@
 //  http://www.boost.org/LICENSE_1_0.txt
 
 #include <boost/config.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #if defined(BOOST_NO_SFINAE_EXPR) || defined(BOOST_NO_CXX11_NOEXCEPT) || defined(BOOST_NO_CXX11_DECLTYPE) \
    || defined(BOOST_NO_CXX11_FUNCTION_TEMPLATE_DEFAULT_ARGS)
@@ -18,10 +25,10 @@
 
 namespace boost
 {
-template <class T> struct is_nothrow_swappable : boost::integral_constant<bool,
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_nothrow_swappable : boost::integral_constant<bool,
     boost::is_scalar<T>::value && !boost::is_const<T>::value> {};
 
-template <class T, class U> struct is_nothrow_swappable_with : false_type {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T, class U> struct is_nothrow_swappable_with : false_type {};
 template <class T> struct is_nothrow_swappable_with<T, T> : is_nothrow_swappable<T> {};
 }
 
@@ -32,16 +39,18 @@ template <class T> struct is_nothrow_swappable_with<T, T> : is_nothrow_swappable
 namespace boost
 {
 
-template<class T, class U> struct is_nothrow_swappable_with: boost_type_traits_swappable_detail::is_nothrow_swappable_with_helper<T, U>::type
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T, class U> struct is_nothrow_swappable_with: boost_type_traits_swappable_detail::is_nothrow_swappable_with_helper<T, U>::type
 {
 };
 
-template<class T> struct is_nothrow_swappable: boost_type_traits_swappable_detail::is_nothrow_swappable_helper<T>::type
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T> struct is_nothrow_swappable: boost_type_traits_swappable_detail::is_nothrow_swappable_helper<T>::type
 {
 };
 
 } // namespace boost
 
 #endif
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // #ifndef BOOST_TYPE_TRAITS_IS_NOTHROW_SWAPPABLE_HPP_INCLUDED

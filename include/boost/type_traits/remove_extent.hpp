@@ -9,13 +9,20 @@
 #ifndef BOOST_TT_REMOVE_EXTENT_HPP_INCLUDED
 #define BOOST_TT_REMOVE_EXTENT_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
 #include <boost/detail/workaround.hpp>
-#include <cstddef> // size_t
+#include <boost/config/std/cstddef.hpp> // size_t
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
-template <class T> struct remove_extent{ typedef T type; };
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct remove_extent{ typedef T type; };
 
 #if !defined(BOOST_NO_ARRAY_TYPE_SPECIALIZATIONS)
 template <typename T, std::size_t N> struct remove_extent<T[N]> { typedef T type; };
@@ -32,10 +39,12 @@ template <typename T> struct remove_extent<T const volatile[]> { typedef T const
 
 #if !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
 
-   template <class T> using remove_extent_t = typename remove_extent<T>::type;
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> using remove_extent_t = typename remove_extent<T>::type;
 
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_REMOVE_BOUNDS_HPP_INCLUDED

@@ -9,6 +9,12 @@
 #ifndef BOOST_TT_IS_BASE_AND_DERIVED_HPP_INCLUDED
 #define BOOST_TT_IS_BASE_AND_DERIVED_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/intrinsics.hpp>
 #include <boost/type_traits/integral_constant.hpp>
 #ifndef BOOST_IS_BASE_OF
@@ -20,6 +26,7 @@
 #endif
 #include <boost/type_traits/remove_cv.hpp>
 #include <boost/type_traits/is_same.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
@@ -228,7 +235,7 @@ struct is_base_and_derived_impl
 #endif
 } // namespace detail
 
-template <class Base, class Derived> struct is_base_and_derived
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class Base, class Derived> struct is_base_and_derived
    : public integral_constant<bool, (::boost::detail::is_base_and_derived_impl<Base, Derived>::value)> {};
 
 template <class Base, class Derived> struct is_base_and_derived<Base&, Derived> : public false_type{};
@@ -240,5 +247,7 @@ template <class Base> struct is_base_and_derived<Base, Base> : public true_type{
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_BASE_AND_DERIVED_HPP_INCLUDED

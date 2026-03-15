@@ -13,7 +13,13 @@
 #ifndef BOOST_TT_ALIGNED_STORAGE_HPP
 #define BOOST_TT_ALIGNED_STORAGE_HPP
 
-#include <cstddef> // for std::size_t
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
+#include <boost/config/std/cstddef.hpp> // for std::size_t
 
 #include <boost/config.hpp>
 #include <boost/detail/workaround.hpp>
@@ -21,6 +27,7 @@
 #include <boost/type_traits/type_with_alignment.hpp>
 #include <boost/type_traits/is_pod.hpp>
 #include <boost/type_traits/conditional.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
@@ -68,7 +75,7 @@ struct aligned_storage_imp<0u,alignment_>
 
 }} // namespace detail::aligned_storage
 
-template <
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <
       std::size_t size_
     , std::size_t alignment_ = std::size_t(-1)
 >
@@ -134,5 +141,7 @@ template <std::size_t size_, std::size_t alignment_>
 struct is_pod< ::boost::detail::aligned_storage::aligned_storage_imp<size_, alignment_> > : public true_type{};
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_ALIGNED_STORAGE_HPP

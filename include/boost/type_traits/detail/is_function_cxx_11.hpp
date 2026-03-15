@@ -12,10 +12,11 @@
 #define BOOST_TT_IS_FUNCTION_CXX_11_HPP_INCLUDED
 
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
-   template <class T>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T>
    struct is_function : public false_type {};
 
 #if defined(__cpp_noexcept_function_type) && !defined(BOOST_TT_NO_DEDUCED_NOEXCEPT_PARAM)

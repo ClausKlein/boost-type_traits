@@ -14,15 +14,22 @@
 #ifndef BOOST_TT_IS_ARRAY_HPP_INCLUDED
 #define BOOST_TT_IS_ARRAY_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/integral_constant.hpp>
-#include <cstddef> // size_t
+#include <boost/config/std/cstddef.hpp> // size_t
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
 #if defined( BOOST_CODEGEARC )
-   template <class T> struct is_array : public integral_constant<bool, __is_array(T)> {};
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_array : public integral_constant<bool, __is_array(T)> {};
 #else
-   template <class T> struct is_array : public false_type {};
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_array : public false_type {};
 #if !defined(BOOST_NO_ARRAY_TYPE_SPECIALIZATIONS)
    template <class T, std::size_t N> struct is_array<T[N]> : public true_type {};
    template <class T, std::size_t N> struct is_array<T const[N]> : public true_type{};
@@ -39,5 +46,7 @@ namespace boost {
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_ARRAY_HPP_INCLUDED

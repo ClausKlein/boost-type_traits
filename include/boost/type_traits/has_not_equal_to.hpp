@@ -9,6 +9,12 @@
 #ifndef BOOST_TT_HAS_NOT_EQUAL_TO_HPP_INCLUDED
 #define BOOST_TT_HAS_NOT_EQUAL_TO_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #define BOOST_TT_TRAIT_NAME has_not_equal_to
 #define BOOST_TT_TRAIT_OP !=
 #define BOOST_TT_FORBIDDEN_IF\
@@ -49,4 +55,5 @@
 #undef BOOST_TT_TRAIT_OP
 #undef BOOST_TT_FORBIDDEN_IF
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif

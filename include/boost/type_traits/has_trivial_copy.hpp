@@ -9,10 +9,17 @@
 #ifndef BOOST_TT_HAS_TRIVIAL_COPY_HPP_INCLUDED
 #define BOOST_TT_HAS_TRIVIAL_COPY_HPP_INCLUDED
 
-#include <cstddef> // size_t
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
+#include <boost/config/std/cstddef.hpp> // size_t
 #include <boost/type_traits/intrinsics.hpp>
 #include <boost/type_traits/is_pod.hpp>
 #include <boost/type_traits/is_reference.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #if (defined(__GNUC__) && (__GNUC__ * 100 + __GNUC_MINOR__ >= 409)) || defined(BOOST_CLANG) || (defined(__SUNPRO_CC) && defined(BOOST_HAS_TRIVIAL_COPY))
 #include <boost/type_traits/is_copy_constructible.hpp>
@@ -28,7 +35,7 @@
 
 namespace boost {
 
-template <typename T> struct has_trivial_copy 
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <typename T> struct has_trivial_copy
 : public integral_constant<bool, 
 #ifdef BOOST_HAS_TRIVIAL_COPY
    BOOST_HAS_TRIVIAL_COPY(T) BOOST_TT_TRIVIAL_CONSTRUCT_FIX
@@ -54,10 +61,11 @@ template <class T> struct has_trivial_copy<T&> : public false_type{};
 template <class T> struct has_trivial_copy<T&&> : public false_type{};
 #endif
 
-template <class T> struct has_trivial_copy_constructor : public has_trivial_copy<T>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct has_trivial_copy_constructor : public has_trivial_copy<T>{};
 
 #undef BOOST_TT_TRIVIAL_CONSTRUCT_FIX
 
 } // namespace boost
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif // BOOST_TT_HAS_TRIVIAL_COPY_HPP_INCLUDED

@@ -9,7 +9,13 @@
 #ifndef BOOST_TT_HAS_TRIVIAL_ASSIGN_HPP_INCLUDED
 #define BOOST_TT_HAS_TRIVIAL_ASSIGN_HPP_INCLUDED
 
-#include <cstddef> // size_t
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
+#include <boost/config/std/cstddef.hpp> // size_t
 #include <boost/type_traits/detail/config.hpp>
 #include <boost/type_traits/intrinsics.hpp>
 #include <boost/type_traits/integral_constant.hpp>
@@ -23,7 +29,7 @@
 
 namespace boost {
 
-   template <typename T>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <typename T>
    struct has_trivial_assign : public integral_constant < bool,
 #ifdef BOOST_HAS_TRIVIAL_ASSIGN
       BOOST_HAS_TRIVIAL_ASSIGN(T)
@@ -49,4 +55,5 @@ namespace boost {
 
 } // namespace boost
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif // BOOST_TT_HAS_TRIVIAL_ASSIGN_HPP_INCLUDED

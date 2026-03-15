@@ -11,9 +11,16 @@
 #ifndef BOOST_TT_HAS_TRIVIAL_MOVE_CONSTRUCTOR_HPP_INCLUDED
 #define BOOST_TT_HAS_TRIVIAL_MOVE_CONSTRUCTOR_HPP_INCLUDED
 
-#include <cstddef> // size_t
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
+#include <boost/config/std/cstddef.hpp> // size_t
 #include <boost/type_traits/intrinsics.hpp>
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #ifdef BOOST_HAS_TRIVIAL_MOVE_CONSTRUCTOR
 
@@ -31,7 +38,7 @@
 
 namespace boost {
 
-template <typename T> struct has_trivial_move_constructor : public integral_constant<bool, BOOST_HAS_TRIVIAL_MOVE_CONSTRUCTOR(T)>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <typename T> struct has_trivial_move_constructor : public integral_constant<bool, BOOST_HAS_TRIVIAL_MOVE_CONSTRUCTOR(T)>{};
 
 #else
 
@@ -52,7 +59,7 @@ template <typename T> struct has_trivial_move_constructor : public integral_cons
 
 namespace boost {
 
-template <typename T> struct has_trivial_move_constructor 
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <typename T> struct has_trivial_move_constructor
    : public integral_constant<bool, ::boost::is_pod<T>::value && !::boost::is_volatile<T>::value SOLARIS_EXTRA_CHECK>{};
 
 #undef SOLARIS_EXTRA_CHECK
@@ -76,4 +83,5 @@ template <class T> struct has_trivial_move_constructor<T[]> : public false_type{
 
 } // namespace boost
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif // BOOST_TT_HAS_TRIVIAL_MOVE_CONSTRUCTOR_HPP_INCLUDED

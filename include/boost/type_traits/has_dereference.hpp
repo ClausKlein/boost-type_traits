@@ -9,6 +9,12 @@
 #ifndef BOOST_TT_HAS_DEREFERENCE_HPP_INCLUDED
 #define BOOST_TT_HAS_DEREFERENCE_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #define BOOST_TT_TRAIT_NAME has_dereference
 #define BOOST_TT_TRAIT_OP *
 #define BOOST_TT_FORBIDDEN_IF\
@@ -372,4 +378,5 @@ namespace boost {
 
 }
 #endif
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif

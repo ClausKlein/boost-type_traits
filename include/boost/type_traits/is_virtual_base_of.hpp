@@ -9,10 +9,17 @@
 #ifndef BOOST_TT_IS_VIRTUAL_BASE_OF_HPP_INCLUDED
 #define BOOST_TT_IS_VIRTUAL_BASE_OF_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/is_base_of.hpp>
 #include <boost/type_traits/is_same.hpp>
 #include <boost/type_traits/make_void.hpp>
-#include <utility>
+#include <boost/config/std/utility.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
    namespace detail {
@@ -50,7 +57,7 @@ namespace boost {
 
    } // namespace detail
 
-   template<class T, class U>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T, class U>
    struct is_virtual_base_of : public
       boost::integral_constant<
       bool,
@@ -129,7 +136,7 @@ namespace boost {
 
 } // namespace detail
 
-template <class Base, class Derived> struct is_virtual_base_of : public integral_constant<bool, (::boost::detail::is_virtual_base_of_impl2<Base, Derived>::value)> {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class Base, class Derived> struct is_virtual_base_of : public integral_constant<bool, (::boost::detail::is_virtual_base_of_impl2<Base, Derived>::value)> {};
 
 #endif
 
@@ -142,5 +149,7 @@ template <class Base, class Derived> struct is_virtual_base_of<Base&, Derived&> 
 #endif
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif

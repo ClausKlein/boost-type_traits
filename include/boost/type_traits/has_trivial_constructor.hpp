@@ -9,9 +9,16 @@
 #ifndef BOOST_TT_HAS_TRIVIAL_CONSTRUCTOR_HPP_INCLUDED
 #define BOOST_TT_HAS_TRIVIAL_CONSTRUCTOR_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/intrinsics.hpp>
 #include <boost/type_traits/is_pod.hpp>
 #include <boost/type_traits/is_default_constructible.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #ifdef BOOST_HAS_TRIVIAL_CONSTRUCTOR
 #ifdef BOOST_HAS_SGI_TYPE_TRAITS
@@ -36,7 +43,7 @@
 
 namespace boost {
 
-template <typename T> struct has_trivial_constructor
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <typename T> struct has_trivial_constructor
 #ifdef BOOST_HAS_TRIVIAL_CONSTRUCTOR
    : public integral_constant <bool, ((::boost::is_pod<T>::value || BOOST_HAS_TRIVIAL_CONSTRUCTOR(T)) BOOST_TT_TRIVIAL_CONSTRUCT_FIX)>{};
 #else
@@ -48,10 +55,11 @@ template <> struct has_trivial_constructor<void const> : public boost::false_typ
 template <> struct has_trivial_constructor<void const volatile> : public boost::false_type{};
 template <> struct has_trivial_constructor<void volatile> : public boost::false_type{};
 
-template <class T> struct has_trivial_default_constructor : public has_trivial_constructor<T> {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct has_trivial_default_constructor : public has_trivial_constructor<T> {};
 
 #undef BOOST_TT_TRIVIAL_CONSTRUCT_FIX
 
 } // namespace boost
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif // BOOST_TT_HAS_TRIVIAL_CONSTRUCTOR_HPP_INCLUDED

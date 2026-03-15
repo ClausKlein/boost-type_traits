@@ -1,6 +1,12 @@
 #ifndef BOOST_TYPE_TRAITS_IS_SWAPPABLE_HPP_INCLUDED
 #define BOOST_TYPE_TRAITS_IS_SWAPPABLE_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 //  Copyright 2023 Andrey Semashev
 //
 //  Distributed under the Boost Software License, Version 1.0.
@@ -9,6 +15,7 @@
 
 #include <boost/config.hpp>
 #include <boost/config/workaround.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #if !defined(BOOST_NO_SFINAE_EXPR) && !defined(BOOST_NO_CXX11_DECLTYPE) && !defined(BOOST_NO_CXX11_FUNCTION_TEMPLATE_DEFAULT_ARGS) && \
     !(defined(BOOST_DINKUMWARE_STDLIB) && (BOOST_CXX_VERSION < 201703L))
@@ -18,11 +25,11 @@
 namespace boost
 {
 
-template<class T, class U> struct is_swappable_with : boost_type_traits_swappable_detail::is_swappable_with_helper<T, U>::type
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T, class U> struct is_swappable_with : boost_type_traits_swappable_detail::is_swappable_with_helper<T, U>::type
 {
 };
 
-template<class T> struct is_swappable : boost_type_traits_swappable_detail::is_swappable_helper<T>::type
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T> struct is_swappable : boost_type_traits_swappable_detail::is_swappable_helper<T>::type
 {
 };
 
@@ -35,7 +42,7 @@ template<class T> struct is_swappable : boost_type_traits_swappable_detail::is_s
 // MSVC standard library has SFINAE-unfriendly std::swap in C++ modes prior to C++17,
 // so we have to reproduce the restrictions on std::swap that are in effect in C++17 mode.
 
-#include <cstddef>
+#include <boost/config/std/cstddef.hpp>
 #include <boost/type_traits/negation.hpp>
 #include <boost/type_traits/conjunction.hpp>
 #include <boost/type_traits/integral_constant.hpp>
@@ -47,7 +54,7 @@ template<class T> struct is_swappable : boost_type_traits_swappable_detail::is_s
 namespace boost
 {
 
-template<class T> struct is_swappable
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T> struct is_swappable
     : boost::conjunction<
         boost::negation< boost::is_const<T> >,
         boost::is_constructible<T, T&&>,
@@ -63,7 +70,7 @@ template<class T> struct is_swappable<T(&)[]> : false_type {};
 template<class T, std::size_t N> struct is_swappable<T[N]> : is_swappable<T> {};
 template<class T, std::size_t N> struct is_swappable<T(&)[N]> : is_swappable<T> {};
 
-template<class T, class U> struct is_swappable_with : boost_type_traits_swappable_detail::is_swappable_with_helper<T, U>::type
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T, class U> struct is_swappable_with : boost_type_traits_swappable_detail::is_swappable_with_helper<T, U>::type
 {
 };
 
@@ -79,14 +86,16 @@ template<class T> struct is_swappable_with<T, T> : is_swappable<T> {};
 namespace boost
 {
 
-template<class T> struct is_swappable : boost::is_scalar<T> {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T> struct is_swappable : boost::is_scalar<T> {};
 template<class T> struct is_swappable<const T> : false_type {};
 
-template<class T, class U> struct is_swappable_with : false_type {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template<class T, class U> struct is_swappable_with : false_type {};
 template<class T> struct is_swappable_with<T, T> : is_swappable<T> {};
 
 } // namespace boost
 
 #endif
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // #ifndef BOOST_TYPE_TRAITS_IS_SWAPPABLE_HPP_INCLUDED

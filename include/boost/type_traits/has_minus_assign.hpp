@@ -9,6 +9,12 @@
 #ifndef BOOST_TT_has_minus_assign_ASSIGN_HPP_INCLUDED
 #define BOOST_TT_has_minus_assign_ASSIGN_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
 #include <boost/type_traits/detail/config.hpp>
 
@@ -44,7 +50,7 @@
 #include <boost/type_traits/add_reference.hpp>
 #include <boost/type_traits/remove_pointer.hpp>
 #include <boost/type_traits/remove_reference.hpp>
-#include <utility>
+#include <boost/config/std/utility.hpp>
 
 namespace boost
 {
@@ -88,7 +94,7 @@ namespace boost
 
    }
 
-   template <class T, class U = T, class Ret = boost::binary_op_detail::dont_care>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T, class U = T, class Ret = boost::binary_op_detail::dont_care>
    struct has_minus_assign :
       public boost::binary_op_detail::has_minus_assign_void_ptr_filter<
       T, U, Ret,
@@ -160,4 +166,5 @@ namespace boost
 #   pragma warning (pop)
 #endif
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif

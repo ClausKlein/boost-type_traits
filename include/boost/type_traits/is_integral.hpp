@@ -9,17 +9,24 @@
 #ifndef BOOST_TT_IS_INTEGRAL_HPP_INCLUDED
 #define BOOST_TT_IS_INTEGRAL_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/config.hpp>
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 namespace boost {
 
 #if defined( BOOST_CODEGEARC )
-   template <class T>
+   BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T>
    struct is_integral : public integral_constant<bool, __is_integral(T)> {};
 #else
 
-template <class T> struct is_integral : public false_type {};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct is_integral : public false_type {};
 template <class T> struct is_integral<const T> : public is_integral<T> {};
 template <class T> struct is_integral<volatile const T> : public is_integral<T>{};
 template <class T> struct is_integral<volatile T> : public is_integral<T>{};
@@ -88,5 +95,7 @@ template<> struct is_integral<char8_t> : public true_type{};
 #endif  // non-CodeGear implementation
 
 } // namespace boost
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_IS_INTEGRAL_HPP_INCLUDED

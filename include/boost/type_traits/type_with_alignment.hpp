@@ -8,12 +8,19 @@
 #ifndef BOOST_TT_TYPE_WITH_ALIGNMENT_INCLUDED
 #define BOOST_TT_TYPE_WITH_ALIGNMENT_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/alignment_of.hpp>
 #include <boost/type_traits/is_pod.hpp>
 #include <boost/static_assert.hpp>
 #include <boost/config.hpp>
-#include <cstddef> // size_t
+#include <boost/config/std/cstddef.hpp> // size_t
 #include <boost/detail/workaround.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #ifdef BOOST_MSVC
 #   pragma warning(push)
@@ -77,8 +84,8 @@ template <std::size_t Target> struct char_alignment<Target, false>{ typedef type
 
 } // namespace detail
 
-template <std::size_t Align>
-struct type_with_alignment 
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <std::size_t Align>
+struct type_with_alignment
 {
    typedef typename boost::detail::char_alignment<Align, boost::alignment_of<char>::value >= Align>::type type;
 };
@@ -234,7 +241,7 @@ template <> struct is_pod< ::boost::tt_align_ns::a8> : public true_type{};
 template <> struct is_pod< ::boost::tt_align_ns::a16> : public true_type{};
 //#endif
 
-template <std::size_t N> struct type_with_alignment
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <std::size_t N> struct type_with_alignment
 {
    // We should never get to here, but if we do use the maximally
    // aligned type:
@@ -254,6 +261,8 @@ template <> struct type_with_alignment<16>{ typedef tt_align_ns::a16 type; };
 #ifdef BOOST_MSVC
 #   pragma warning(pop)
 #endif
+
+#endif // #if defined(BOOST_USE_MODULES) ...
 
 #endif // BOOST_TT_TYPE_WITH_ALIGNMENT_INCLUDED
 

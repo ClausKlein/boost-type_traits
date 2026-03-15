@@ -9,8 +9,15 @@
 #ifndef BOOST_TT_HAS_NOTHROW_COPY_HPP_INCLUDED
 #define BOOST_TT_HAS_NOTHROW_COPY_HPP_INCLUDED
 
+#if defined(BOOST_USE_MODULES) && !defined(BOOST_TYPE_TRAITS_INTERFACE_UNIT)
+#ifndef BOOST_IN_MODULE_PURVIEW
+import boost.type_traits;
+#endif
+#else
+
 #include <boost/type_traits/intrinsics.hpp>
 #include <boost/type_traits/integral_constant.hpp>
+#include <boost/type_traits/detail/config.hpp>
 
 #ifdef BOOST_HAS_NOTHROW_COPY
 
@@ -33,7 +40,7 @@
 
 namespace boost {
 
-template <class T> struct has_nothrow_copy_constructor : public integral_constant<bool, BOOST_HAS_NOTHROW_COPY(T)>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct has_nothrow_copy_constructor : public integral_constant<bool, BOOST_HAS_NOTHROW_COPY(T)>{};
 
 #elif !defined(BOOST_NO_CXX11_NOEXCEPT)
 
@@ -51,7 +58,7 @@ struct has_nothrow_copy_constructor_imp<T, true> : public boost::integral_consta
 
 }
 
-template <class T> struct has_nothrow_copy_constructor : public detail::has_nothrow_copy_constructor_imp<T, boost::is_copy_constructible<T>::value>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct has_nothrow_copy_constructor : public detail::has_nothrow_copy_constructor_imp<T, boost::is_copy_constructible<T>::value>{};
 
 #else
 
@@ -59,7 +66,7 @@ template <class T> struct has_nothrow_copy_constructor : public detail::has_noth
 
 namespace boost{
 
-template <class T> struct has_nothrow_copy_constructor : public integral_constant<bool, ::boost::has_trivial_copy<T>::value>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct has_nothrow_copy_constructor : public integral_constant<bool, ::boost::has_trivial_copy<T>::value>{};
 
 #endif
 
@@ -75,8 +82,9 @@ template <> struct has_nothrow_copy_constructor<void volatile> : public false_ty
 template <> struct has_nothrow_copy_constructor<void const volatile> : public false_type{};
 #endif
 
-template <class T> struct has_nothrow_copy : public has_nothrow_copy_constructor<T>{};
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T> struct has_nothrow_copy : public has_nothrow_copy_constructor<T>{};
 
 } // namespace boost
 
+#endif // #if defined(BOOST_USE_MODULES) ...
 #endif // BOOST_TT_HAS_NOTHROW_COPY_HPP_INCLUDED
