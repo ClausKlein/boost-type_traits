@@ -32,9 +32,11 @@ namespace boost{
       struct integral_c_tag;
    }
 }
+}
 
 #else
 
+extern "C++" {
 namespace mpl_{
 
    template <bool B> struct bool_;

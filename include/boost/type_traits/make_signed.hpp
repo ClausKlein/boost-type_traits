@@ -31,8 +31,8 @@ import boost.type_traits;
 
 namespace boost {
 
-template <class T>
-BOOST_TYPE_TRAITS_MODULE_EXPORT struct make_signed
+BOOST_TYPE_TRAITS_MODULE_EXPORT template <class T>
+struct make_signed
 {
 private:
    BOOST_STATIC_ASSERT_MSG(( ::boost::is_integral<T>::value || ::boost::is_enum<T>::value), "The template argument to make_signed must be an integer or enum type.");

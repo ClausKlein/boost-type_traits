@@ -8,14 +8,14 @@ module;
 #include <boost/config/workaround.hpp>
 #include <boost/version.hpp>
 #include <boost/static_assert.hpp>
+#include <boost/type_traits/intrinsics.hpp>
+#include <boost/config/disable_module_warnings.hpp>
 
 export module boost.type_traits;
 import std;
 
 #define BOOST_TYPE_TRAITS_INTERFACE_UNIT
 #define BOOST_IN_MODULE_PURVIEW
-
-#include <boost/config/disable_module_warnings.hpp>
 
 #include <boost/type_traits/detail/config.hpp>
 #include <boost/type_traits/integral_constant.hpp>
