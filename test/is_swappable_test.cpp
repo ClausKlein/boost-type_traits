@@ -5,7 +5,7 @@
 //  http://www.boost.org/LICENSE_1_0.txt
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_swappable.hpp>
 #endif
@@ -14,7 +14,7 @@
 
 #include "test.hpp"
 #include "check_integral_constant.hpp"
-#include <utility>
+#include <boost/config/std/utility.hpp>
 
 // These conditions should be similar to those in is_swappable.hpp
 #if defined(BOOST_DINKUMWARE_STDLIB) && (BOOST_CXX_VERSION < 201703L) && \

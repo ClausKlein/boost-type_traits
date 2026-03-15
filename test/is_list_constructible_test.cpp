@@ -11,7 +11,7 @@
 #endif
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_list_constructible.hpp>
 #endif
@@ -26,7 +26,7 @@ int main() {}
 
 #else
 
-#include <vector>
+#include <boost/config/std/vector.hpp>
 
 struct X
 {

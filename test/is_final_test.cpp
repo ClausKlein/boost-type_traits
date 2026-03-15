@@ -6,13 +6,13 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_final.hpp>
 #endif
 #include "test.hpp"
 #include "check_integral_constant.hpp"
-#include <iostream>
+#include <boost/config/std/iostream.hpp>
 
 #if !defined(BOOST_NO_CXX11_FINAL)
 template <class T>

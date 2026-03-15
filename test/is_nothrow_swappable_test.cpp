@@ -5,7 +5,7 @@
 //  http://www.boost.org/LICENSE_1_0.txt
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_nothrow_swappable.hpp>
 #endif
@@ -14,7 +14,7 @@
 
 #include "test.hpp"
 #include "check_integral_constant.hpp"
-#include <utility>
+#include <boost/config/std/utility.hpp>
 
 // These conditions should be similar to those in is_nothrow_swappable.hpp
 #if defined(BOOST_NO_SFINAE_EXPR) || defined(BOOST_NO_CXX11_NOEXCEPT) || defined(BOOST_NO_CXX11_DECLTYPE) || defined(BOOST_NO_CXX11_FUNCTION_TEMPLATE_DEFAULT_ARGS) \

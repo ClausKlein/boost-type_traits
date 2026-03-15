@@ -5,7 +5,7 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_destructible.hpp>
 #endif

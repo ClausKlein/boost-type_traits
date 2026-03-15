@@ -26,7 +26,7 @@
 // ICE in boost/type_traits/is_enum.hpp at line 67.
 
 
-#include <climits>
+#include <boost/config/std/climits.hpp>
 
 #include "promote_util.hpp"
 #include <boost/detail/workaround.hpp>

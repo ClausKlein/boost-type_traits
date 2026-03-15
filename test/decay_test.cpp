@@ -5,7 +5,7 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/decay.hpp>
 #  include <boost/type_traits/is_same.hpp>
@@ -13,9 +13,9 @@
 #include "test.hpp"
 #include "check_type.hpp"
 #include "check_integral_constant.hpp"
-#include <iostream>
-#include <string>
-#include <utility>
+#include <boost/config/std/iostream.hpp>
+#include <boost/config/std/string.hpp>
+#include <boost/config/std/utility.hpp>
 
 #ifdef BOOST_INTEL
 //  remark #383: value copied to temporary, reference to temporary used

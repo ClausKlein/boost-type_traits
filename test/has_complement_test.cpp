@@ -8,7 +8,7 @@
 #endif
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/has_complement.hpp>
 #endif

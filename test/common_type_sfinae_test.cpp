@@ -5,13 +5,13 @@
 //  LICENSE_1_0.txt or copy at http://www.tt.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/common_type.hpp>
 #endif
 #include "test.hpp"
 #include "check_type.hpp"
-#include <iostream>
+#include <boost/config/std/iostream.hpp>
 
 struct X {};
 struct Y {};

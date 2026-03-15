@@ -5,14 +5,14 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_unsigned.hpp>
 #endif
 #include "test.hpp"
 #include "check_integral_constant.hpp"
 
-#include <climits>
+#include <boost/config/std/climits.hpp>
 
 TT_TEST_BEGIN(is_signed)
 

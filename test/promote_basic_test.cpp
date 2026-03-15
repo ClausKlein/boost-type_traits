@@ -3,10 +3,10 @@
 // accompanying file LICENSE_1_0.txt or copy at
 // http://www.boost.org/LICENSE_1_0.txt)
 
-#include <climits>
+#include <boost/config/std/climits.hpp>
 
 #if !defined(BOOST_NO_CWCHAR)
-#include <cwchar>
+#include <boost/config/std/cwchar.hpp>
 #endif
 
 #include "promote_util.hpp"

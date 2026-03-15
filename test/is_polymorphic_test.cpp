@@ -5,16 +5,16 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_polymorphic.hpp>
 #endif
 #include "test.hpp"
 #include "check_integral_constant.hpp"
 
-#include <exception>
-#include <new>
-#include <stdexcept>
+#include <boost/config/std/exception.hpp>
+#include <boost/config/std/new.hpp>
+#include <boost/config/std/stdexcept.hpp>
 
 #if defined(BOOST_WINDOWS) && !defined(BOOST_DISABLE_WIN32)
 #include <windows.h> // more things to test

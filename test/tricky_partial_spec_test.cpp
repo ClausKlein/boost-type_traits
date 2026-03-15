@@ -5,7 +5,7 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #include <boost/type_traits/alignment_of.hpp>
 #include <boost/type_traits/has_nothrow_assign.hpp>
@@ -23,9 +23,9 @@
 #endif
 #include "test.hpp"
 #include "check_integral_constant.hpp"
-#include <stdexcept>
-#include <new>
-#include <exception>
+#include <boost/config/std/stdexcept.hpp>
+#include <boost/config/std/new.hpp>
+#include <boost/config/std/exception.hpp>
 
 //
 // VC++ emits an awful lot of warnings unless we define these:

@@ -5,14 +5,14 @@
 //  LICENSE_1_0.txt or copy at http://www.tt.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/common_type.hpp>
 #  include <boost/type_traits/integral_constant.hpp>
 #endif
 #include "test.hpp"
 #include "check_integral_constant.hpp"
-#include <iostream>
+#include <boost/config/std/iostream.hpp>
 
 typedef char(&s1)[1];
 typedef char(&s2)[2];

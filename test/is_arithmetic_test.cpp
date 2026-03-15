@@ -5,7 +5,7 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/is_arithmetic.hpp>
 #endif
@@ -13,7 +13,7 @@
 #include "check_integral_constant.hpp"
 
 #ifndef BOOST_NO_CXX23_HDR_STDFLOAT
-#include <stdfloat>
+#include <boost/config/std/stdfloat.hpp>
 #endif
 
 TT_TEST_BEGIN(is_arithmetic)

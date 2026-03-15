@@ -8,13 +8,13 @@
 #define BOOST_COMMON_TYPE_DONT_USE_TYPEOF 1
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/common_type.hpp>
 #endif
 #include "test.hpp"
 #include "check_type.hpp"
-#include <iostream>
+#include <boost/config/std/iostream.hpp>
 
 #ifdef BOOST_INTEL
 #pragma warning(disable: 304 383)

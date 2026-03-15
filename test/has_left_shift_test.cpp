@@ -8,7 +8,7 @@
 #endif
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/has_left_shift.hpp>
 #endif
@@ -18,8 +18,8 @@
 #define BOOST_TT_TRAIT_NAME has_left_shift
 #define BOOST_TT_TRAIT_OP <<
 
-#include <ostream>
-#include <string>
+#include <boost/config/std/ostream.hpp>
+#include <boost/config/std/string.hpp>
 
 #include "has_binary_operators.hpp"
 

@@ -15,8 +15,8 @@
 #endif
 
 #include <boost/noncopyable.hpp>
-#include <iostream>
-#include <typeinfo>
+#include <boost/config/std/iostream.hpp>
+#include <boost/config/std/typeinfo.hpp>
 
 #ifdef TEST_CUDA_DEVICE
 #define TEST_VIA_STATIC_ASSERT

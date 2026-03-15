@@ -11,7 +11,7 @@
 #ifndef TEST_STD 
 #include <boost/type_traits/common_type.hpp>
 #else
-#include <type_traits>
+#include <boost/config/std/type_traits.hpp>
 #endif
 
 struct C1 {

@@ -10,7 +10,7 @@ or copy at http://www.boost.org/LICENSE_1_0.txt)
 #if !defined(BOOST_NO_CXX11_VARIADIC_TEMPLATES) && \
     !defined(BOOST_NO_CXX11_TEMPLATE_ALIASES)
 #ifdef TEST_STD
-#include <type_traits>
+#include <boost/config/std/type_traits.hpp>
 #else
 #include <boost/type_traits/detected_or.hpp>
 #endif

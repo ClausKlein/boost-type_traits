@@ -5,7 +5,7 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #  include <boost/type_traits/type_with_alignment.hpp> // max_align and long_long_type
 #else
 #  include <boost/type_traits/alignment_of.hpp>

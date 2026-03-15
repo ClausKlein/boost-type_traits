@@ -5,16 +5,16 @@
 //  LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifdef TEST_STD
-#  include <type_traits>
+#  include <boost/config/std/type_traits.hpp>
 #else
 #  include <boost/type_traits/has_virtual_destructor.hpp>
 #endif
 #include "test.hpp"
 #include "check_integral_constant.hpp"
 
-#include <iostream>
-#include <stdexcept>
-#include <new>
+#include <boost/config/std/iostream.hpp>
+#include <boost/config/std/stdexcept.hpp>
+#include <boost/config/std/new.hpp>
 
 class polymorphic_no_virtual_destructor
 {
