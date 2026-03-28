@@ -17,7 +17,14 @@ if(BOOST_USE_MODULES)
   target_compile_features(boost_type_traits PUBLIC cxx_std_23)
   set_target_properties(boost_type_traits PROPERTIES CXX_MODULE_STD 1)
   target_compile_definitions(boost_type_traits PUBLIC BOOST_USE_MODULES)
+else()
+  add_library(boost_type_traits INTERFACE)
+  target_include_directories(boost_type_traits INTERFACE include)
+  set(__scope INTERFACE)
+endif()
 
+# Note: usable starting with cmake v3.23
+if(NOT CMAKE_VERSION VERSION_LESS 3.23)
   target_sources(
     boost_type_traits
     PUBLIC
@@ -227,14 +234,9 @@ if(BOOST_USE_MODULES)
           include/boost/type_traits/type_with_alignment.hpp
           include/boost/utility/declval.hpp
   )
-else()
-  add_library(boost_type_traits INTERFACE)
-  target_include_directories(boost_type_traits INTERFACE include)
-  set(__scope INTERFACE)
 endif()
 
 add_library(Boost::type_traits ALIAS boost_type_traits)
-
 
 target_link_libraries(boost_type_traits
   ${__scope}
